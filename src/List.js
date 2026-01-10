@@ -7,37 +7,37 @@ function List() {
     marginBottom: "1rem",
     marginTop: "5rem",
   };
-  const HomeListPw2UM = {
+  const HomeList = {
     display: "flex",
     flexDirection: "column",
     listStyle: "none",
     margin: 0,
     padding: 0,
   };
-  const homeLinkDG8iO = {
+  const homeLink = {
     color: "#333",
     textDecoration: "none",
   };
-  const homePost5tdqA = {
+  const homePost = {
     border: "1px solid #ccc",
     display: "flex",
     flexDirection: "row",
     marginBottom: "2rem",
     padding: "1rem",
   };
-  const homePostInfoGRmq = {
+  const homePostInfo = {
     display: "flex",
     justifyContent: "space-between",
   };
-  const homePostDateTvudI = {
+  const homePostDate = {
     color: "#888",
     fontSize: ".8rem",
   };
-  const homePostCategoriesJjpkh = {
+  const homePostCategories = {
     display: "flex",
     flexWrap: "wrap",
   };
-  const homePostCategoryMwsK3 = {
+  const homePostCategory = {
     border: "1px solid #06c",
     borderRadius: ".2rem",
     color: "#06c",
@@ -49,30 +49,30 @@ function List() {
     fontSize: "1rem",
     lineHeight: 1.5,
   };
-  const homeContainercFWd = {
+  const homeContainer = {
     margin: "40px auto",
     maxWidth: "800px",
     padding: "0 1rem",
   };
 
   return (
-    <div>
+    <div style={homeContainer}>
       <ul>
         {bookData.map((data, index) => {
           const date = data.createdAt.slice(0, 10).replace(/-/g, "");
           return (
-            <li style={HomeListPw2UM}>
-              <a style={homeLinkDG8iO} href="/lists/1">
-                <div style={homePost5tdqA}>
+            <li style={HomeList}>
+              <a style={homeLink} href="/lists/1">
+                <div style={homePost}>
                   <div>
-                    <div style={homePostInfoGRmq}>
-                      <div style={homePostDateTvudI} key={index}>
+                    <div style={homePostInfo}>
+                      <div style={homePostDate} key={index}>
                         {date}
                       </div>
-                      <div style={homePostCategoriesJjpkh}>
+                      <div style={homePostCategories}>
                         {data.categories.map((category) => {
                           return (
-                            <div style={homePostCategoryMwsK3} key={index}>
+                            <div style={homePostCategory} key={index}>
                               {category}
                             </div>
                           );
@@ -80,9 +80,11 @@ function List() {
                       </div>
                     </div>
                     <p style={PostTitleStyle}>{data.title}</p>
-                    <div style={HomePostBodyAnny}>
-                      {data.content.replace(/<br\s*\/?>/g, "")}
-                    </div>
+
+                    <div
+                      style={HomePostBodyAnny}
+                      dangerouslySetInnerHTML={{ __html: data.content }}
+                    />
                   </div>
                 </div>
               </a>
